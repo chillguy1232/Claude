@@ -1,4 +1,6 @@
-# Plano: Serviços de IA para pequenos negócios
+# Plano: Serviços de IA para pequenos negócios (Portugal)
+
+> Mercado: Portugal. Escolha de nicho e regras locais em `docs/NICHOS_PT.md`. Os preços abaixo em R$ são de uma versão anterior; **usa a tabela em euros de NICHOS_PT.md**.
 
 ## Oferta principal (começar só com esta)
 **Atendente de WhatsApp com IA** para negócios locais: clínicas, salões, restaurantes, oficinas, imobiliárias, escolas.

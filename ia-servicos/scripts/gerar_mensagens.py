@@ -18,11 +18,11 @@ SAIDA = RAIZ / "data" / "saida"
 CAMPOS = ["nome", "nicho", "cidade", "contato", "canal", "status", "ultimo_contato", "notas"]
 
 MENSAGEM = (
-    "Olá, tudo bem? Vi a {nome} aqui em {cidade} e fiquei com uma dúvida: "
-    "quando alguém chama no WhatsApp fora do horário, vocês conseguem responder na hora?\n\n"
-    "Eu monto atendentes de IA para {nicho} que respondem dúvidas e agendam horários 24h. "
-    "Posso te mostrar uma demonstração de 2 minutos, sem compromisso?\n\n"
-    "Se não fizer sentido, é só avisar que não te escrevo mais."
+    "Olá, boa tarde! Encontrei {nome} em {cidade} e fiquei com uma dúvida: "
+    "quando alguém envia mensagem no WhatsApp fora do horário, conseguem responder logo?\n\n"
+    "Crio assistentes de IA para {nicho} que respondem a dúvidas e tratam de marcações 24h. "
+    "Posso mostrar-lhe uma demonstração de 2 minutos, sem compromisso?\n\n"
+    "Se não fizer sentido, basta dizer e não volto a contactar."
 )
 
 
@@ -68,8 +68,8 @@ if __name__ == "__main__":
     sub.add_parser("contato")
     pp = sub.add_parser("proposta")
     pp.add_argument("nome")
-    pp.add_argument("--setup", default="900")
-    pp.add_argument("--mensal", default="350")
+    pp.add_argument("--setup", default="600")
+    pp.add_argument("--mensal", default="120")
     pp.add_argument("--prazo", default="5")
     pp.add_argument("--custos", default="incluídos na mensalidade")
     a = p.parse_args()
