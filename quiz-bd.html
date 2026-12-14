@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de Bases de Dados</title>
+<meta name="claude:search" content="Quiz interativo de estudo sobre bases de dados: chaves primárias, entidades fracas, normalização, modelo E-R de Chen, modelo relacional e formas normais. Responde pergunta a pergunta, vê logo se acertaste e no fim revê os erros. Visual simples e claro, pensado para telemóvel.">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#1d2433;--mut:#6b7385;--pri:#3b5bdb;--ok:#2f9e44;--okbg:#e6f6ea;--bad:#d6336c;--badbg:#fdeaf1;--bd:#dfe3ec}
+@media(prefers-color-scheme:dark){:root{--bg:#14171f;--card:#1e2330;--ink:#eceff6;--mut:#9aa3b8;--pri:#7c93ff;--ok:#51cf66;--okbg:#1c3324;--bad:#ff6b9a;--badbg:#3a1e2b;--bd:#323a4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:1.4rem;margin:8px 0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-top:14px}
+.mut{color:var(--mut);font-size:.9rem}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.q{font-size:1.15rem;font-weight:600;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--bd);border-radius:12px;padding:13px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+input.txt{width:100%;font:inherit;padding:13px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--ink)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:600;cursor:pointer;margin-top:12px}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:.95rem}
+.fb.ok{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.big{font-size:2.6rem;font-weight:700;margin:0}
+.rev{border-top:1px solid var(--bd);padding:12px 0}
+.rev b{display:block}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📚 Quiz de Bases de Dados</h1>
+  <div class="mut">Modelo relacional · E-R · Normalização</div>
+  <div id="app"></div>
+</div>
+<script>
+// type: "mc" (escolha), "fill" (completar com opções), "txt" (resposta escrita)
+const BANK=[
+ {t:"fill",q:"Uma chave ____ identifica unicamente cada tuplo numa tabela.",o:["Externa","Primária","Parcial","Artificial"],a:"Primária",e:"A chave primária identifica de forma única cada tuplo (linha) de uma tabela."},
+ {t:"fill",q:"A entidade fraca necessita de uma chave ____ para ser representada.",o:["Artificial","Primária","Parcial","Externa"],a:"Parcial",e:"A entidade fraca não tem chave própria completa: usa uma chave parcial (discriminante) combinada com a chave da entidade forte."},
+ {t:"fill",q:"O processo de ____ visa eliminar redundâncias e evitar anomalias.",o:["Indexação","Normalização","Replicação","Compilação"],a:"Normalização",e:"Normalização organiza as tabelas para reduzir redundância e evitar anomalias de inserção, atualização e remoção."},
+ {t:"mc",q:"Qual das seguintes opções representa um princípio fundamental do modelo relacional?",o:["Listas encadeadas","Álgebra relacional como base operacional","Redundância para performance","Conjuntos de objetos em árvore"],a:"Álgebra relacional como base operacional",e:"O modelo relacional assenta em relações (tabelas) e na álgebra relacional como base das operações."},
+ {t:"mc",q:"No modelo em três níveis, o nível externo refere-se a:",o:["Estrutura lógica","Visão do utilizador","Armazenamento físico","Representação dos dados em disco"],a:"Visão do utilizador",e:"Externo = visão do utilizador · Conceptual/lógico = estrutura lógica · Interno = armazenamento físico."},
+ {t:"mc",q:"Entidades fracas são aquelas que:",o:["Possuem atributos derivados","Têm múltiplas chaves","Dependem de uma entidade forte","Têm relacionamentos opcionais"],a:"Dependem de uma entidade forte",e:"A existência (e identificação) de uma entidade fraca depende de uma entidade forte."},
+ {t:"mc",q:"No modelo E-R (notação Chen), atributos são representados por:",o:["Chaves","Retângulos","Elipses","Setas"],a:"Elipses",e:"Retângulos = entidades · Losangos = relacionamentos · Elipses = atributos."},
+ {t:"mc",q:"Na modelação relacional, um relacionamento (1:N) indica:",o:["Relação bidirecional","Uma instância se liga a várias","Relação opcional","Multiplicidade indefinida"],a:"Uma instância se liga a várias",e:"1:N → uma instância do lado 1 liga-se a várias do lado N."},
+ {t:"mc",q:"A conversão de um modelo E-R para relacional resulta em:",o:["Tabelas com chaves primárias/estrangeiras","Diagramas de fluxo","Objetos JSON","Stored procedures"],a:"Tabelas com chaves primárias/estrangeiras",e:"Entidades e relacionamentos viram tabelas, ligadas por chaves primárias e estrangeiras."},
+ {t:"mc",q:"No modelo físico, definem-se:",o:["Casos de uso","Regras de negócio","Classes e objetos","Tipos de dados, índices, constraints"],a:"Tipos de dados, índices, constraints",e:"O modelo físico trata da implementação concreta no SGBD."},
+ {t:"mc",q:"A 2ª Forma Normal (2FN) elimina:",o:["Chaves compostas","Relacionamentos múltiplos","Atributos repetidos","Dependências parciais"],a:"Dependências parciais",e:"2FN: sem dependências parciais (atributos que dependem só de parte da chave composta)."},
+ {t:"mc",q:"Qual é o objetivo principal da normalização?",o:["Criar mais índices","Aumentar a escalabilidade","Melhorar a performance","Reduzir redundância e evitar anomalias"],a:"Reduzir redundância e evitar anomalias",e:"O objetivo é reduzir redundância e evitar anomalias – não é melhorar performance."},
+ {t:"mc",q:"Ignorar a normalização pode causar:",o:["Anomalias e redundância","Melhor desempenho","Menor número de consultas","Integridade total"],a:"Anomalias e redundância",e:"Sem normalização aparecem dados repetidos e anomalias."},
+ {t:"txt",q:"Indique a palavra em falta: \"No modelo E-R de Chen, ____ representam atributos.\"",a:["elipses","elipse"],show:"elipses",e:"Atributos = elipses."},
+ {t:"txt",q:"Na 3ª Forma Normal, eliminam-se as ____ transitivas.",a:["dependências","dependencias","dependência","dependencia"],show:"dependências",e:"3FN: sem dependências transitivas (atributo não-chave que depende de outro não-chave)."}
+];
+const app=document.getElementById('app');
+let Q,i,score,wrong;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.trim().toLowerCase();
+
+function start(list){Q=shuffle(list);i=0;score=0;wrong=[];render()}
+function home(){
+  app.innerHTML=`<div class="card"><p style="margin:0 0 8px"><b>${BANK.length} perguntas</b> baseadas nas que erraste/viste no teste. A ordem das perguntas e das opções muda a cada tentativa.</p>
+  <p class="mut" style="margin:0">Dica: erra à vontade aqui — vês logo a explicação.</p>
+  <button class="btn" id="go">Começar quiz</button></div>`;
+  document.getElementById('go').onclick=()=>start(BANK);
+}
+function render(){
+  if(i>=Q.length)return result();
+  const q=Q[i];
+  let body='';
+  if(q.t==='txt') body=`<input class="txt" id="in" placeholder="Escreve a resposta…" autocomplete="off"><button class="btn" id="ok">Verificar</button>`;
+  else body=shuffle(q.o).map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  app.innerHTML=`<div class="card"><div class="mut">Pergunta ${i+1} de ${Q.length} · Acertos: ${score}</div>
+  <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <div class="q" style="margin-top:18px">${esc(q.q)}</div>${body}<div id="fb"></div></div>`;
+  if(q.t==='txt'){
+    const inp=document.getElementById('in');
+    const go=()=>{if(!inp.value.trim())return;answer(inp.value)};
+    document.getElementById('ok').onclick=go;
+    inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  } else app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(b.dataset.v,b));
+}
+function answer(v){
+  const q=Q[i];
+  const right=q.t==='txt'?q.a.includes(norm(v)):v===q.a;
+  if(right)score++;else wrong.push({q:q.q,mine:v,a:q.t==='txt'?q.show:q.a});
+  if(q.t==='txt'){document.getElementById('in').disabled=true;document.getElementById('ok').classList.add('hide')}
+  else app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===q.a)b.classList.add('ok');else if(b.dataset.v===v)b.classList.add('bad')});
+  const last=i===Q.length-1;
+  document.getElementById('fb').innerHTML=`<div class="fb ${right?'ok':'bad'}"><b>${right?'✅ Correto!':'❌ Incorreto.'}</b>${right?'':' Resposta: <b>'+esc(q.t==='txt'?q.show:q.a)+'</b>.'}<br>${esc(q.e)}</div>
+  <button class="btn" id="nx">${last?'Ver resultado':'Seguinte →'}</button>`;
+  document.getElementById('nx').onclick=()=>{i++;render()};
+  document.getElementById('nx').focus();
+}
+function result(){
+  const pct=Math.round(score/Q.length*100);
+  const msg=pct>=85?'Excelente! 🎉':pct>=60?'Bom caminho 👍':'Continua a treinar 💪';
+  app.innerHTML=`<div class="card"><p class="mut" style="margin:0">Resultado</p><p class="big">${score}/${Q.length} <span style="font-size:1.2rem">(${pct}%)</span></p><p style="margin:4px 0 0">${msg}</p>
+  <button class="btn" id="again">Refazer tudo</button>
+  ${wrong.length?'<button class="btn sec" id="redo" style="margin-left:8px">Só os erros ('+wrong.length+')</button>':''}</div>
+  ${wrong.length?'<div class="card"><b>Para rever</b>'+wrong.map(w=>`<div class="rev"><b>${esc(w.q)}</b><span class="mut">Tu: ${esc(w.mine)}</span><br>Certo: <b>${esc(w.a)}</b></div>`).join('')+'</div>':''}`;
+  document.getElementById('again').onclick=()=>start(BANK);
+  const r=document.getElementById('redo');
+  if(r)r.onclick=()=>start(BANK.filter(b=>wrong.some(w=>w.q===b.q)));
+}
+home();
+</script>
+</body>
+</html>
